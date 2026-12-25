@@ -115,7 +115,7 @@ async function drop(s,k){if(db)try{await req(store(s,'readwrite').delete(k))}cat
 async function init(){
 try{const r=indexedDB.open('memory-vault',1);r.onupgradeneeded=()=>['folders','media'].forEach(n=>r.result.createObjectStore(n,{keyPath:'id'}));db=await req(r);folders=await req(store('folders').getAll());media=await req(store('media').getAll())}catch(e){db=null;toast('التخزين غير متاح، لن تبقى البيانات بعد إغلاق الصفحة')}
 let seeded;try{seeded=localStorage.getItem('mv-seed')}catch(e){}
-if(!folders.length&&!seeded){folders=[{id:'a',name:'أجمل اللحظات',cat:'لحظات',start:'2026-01-01'},{id:'b',name:'رحلتي إلى جورجيا 2026',cat:'رحلات',country:'جورجيا',color:'#6e2430',flag:true,start:'2026-07-10'},{id:'c',name:'ذكريات الطفولة',cat:'طفولة',material:'paper',color:'#8a6d3b',start:'2010-05-01'}];for(const f of folders)await save('folders',f);try{localStorage.setItem('mv-seed','1')}catch(e){}}
+if(!folders.length&&!seeded){folders=[{id:'a',name:'ذكرى جديدة',cat:'لحظات',start:new Date().toLocaleDateString('en-CA')}];for(const f of folders)await save('folders',f);try{localStorage.setItem('mv-seed','1')}catch(e){}}
 for(const m of media.filter(m=>m.folder=='_font'))await useFont(m);
 for(const m of media)await thumb(m);
 route()}
